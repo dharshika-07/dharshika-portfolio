@@ -39,10 +39,10 @@ const certificationsData = [
     year: '2025',
     category: 'Web Development',
     isFeatured: true,
-    logo: <FaGraduationCap className="text-[#00E5FF]" />,
+    logo: <FaGraduationCap className="text-[#0891B2]" />,
     verifyUrl: 'https://verify.example.com/techsnapie-fullstack',
     glowColor: 'glow-primary',
-    accentColor: '#00E5FF'
+    accentColor: '#0891B2'
   },
   {
     id: 'java-nptel',
@@ -51,10 +51,10 @@ const certificationsData = [
     year: '2025',
     category: 'Programming',
     isFeatured: false,
-    logo: <FaAward className="text-[#7B61FF]" />,
+    logo: <FaAward className="text-[#14B8A6]" />,
     verifyUrl: 'https://verify.example.com/nptel-java',
     glowColor: 'glow-secondary',
-    accentColor: '#7B61FF'
+    accentColor: '#14B8A6'
   },
   {
     id: 'azure-ai',
@@ -66,7 +66,7 @@ const certificationsData = [
     logo: <MicrosoftIcon />,
     verifyUrl: 'https://verify.example.com/azure-ai',
     glowColor: 'glow-accent',
-    accentColor: '#00FFA3'
+    accentColor: '#10B981'
   },
   {
     id: 'oracle-ai',
@@ -78,7 +78,7 @@ const certificationsData = [
     logo: <OracleIcon />,
     verifyUrl: 'https://verify.example.com/oracle-ai',
     glowColor: 'glow-accent',
-    accentColor: '#00FFA3'
+    accentColor: '#10B981'
   }
 ]
 
@@ -107,12 +107,8 @@ export default function Certifications() {
     <section
       id="certifications"
       ref={containerRef}
-      className="relative min-h-screen w-full flex items-center justify-center bg-[#050505] section-spacing overflow-hidden border-t border-white/5"
+      className="relative min-h-screen w-full flex items-center justify-center coastal-section section-spacing overflow-hidden border-t border-cyan-900/10"
     >
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/10 -z-10 h-[300px] w-[300px] rounded-full bg-secondary/3 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/10 -z-10 h-[350px] w-[350px] rounded-full bg-accent/3 blur-[130px] pointer-events-none" />
-
       <div className="section-container relative z-10 w-full">
         
         {/* Title block */}
@@ -121,13 +117,13 @@ export default function Certifications() {
             <span className="font-mono text-xs md:text-sm tracking-[0.25em] text-primary uppercase mb-3 block">
               05 / Credentials
             </span>
-            <h2 className="font-outfit text-3xl md:text-5xl font-bold text-white tracking-wide">
+            <h2 className="font-outfit text-3xl md:text-5xl font-bold text-ink tracking-wide">
               Verified Certifications
             </h2>
           </div>
 
           {/* Animated counter indicator */}
-          <div className="flex items-center justify-center gap-3 bg-white/2 border border-white/5 px-4 py-2 rounded-full self-center">
+          <div className="flex items-center justify-center gap-3 bg-white border border-cyan-900/10 px-4 py-2 rounded-full self-center shadow-sm">
             <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
             <span className="font-mono text-xs text-slate-400">
               Showing{' '}
@@ -135,7 +131,7 @@ export default function Certifications() {
                 key={filteredCertifications.length}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-white"
+                className="text-ink"
               >
                 {filteredCertifications.length}
               </motion.strong>{' '}
@@ -153,13 +149,13 @@ export default function Certifications() {
                 key={category}
                 onClick={() => setActiveFilter(category)}
                 className={`px-4 py-2 rounded-full text-xs font-outfit font-medium transition-all duration-300 relative ${
-                  isActive ? 'text-[#050505]' : 'text-slate-400 hover:text-white border border-white/5 hover:bg-white/2'
+                  isActive ? 'text-white' : 'text-slate-600 hover:text-primary border border-cyan-900/10 hover:bg-white'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeFilterBackground"
-                    className="absolute inset-0 rounded-full bg-primary z-[-1] border border-primary"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-accent z-[-1] border border-primary"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -180,7 +176,7 @@ export default function Certifications() {
               transition={{ duration: 0.8 }}
               className="lg:col-span-5 h-full"
             >
-              <div className={`glass-card p-8 border border-white/5 bg-white/1 relative h-full flex flex-col justify-between overflow-hidden ${featuredCert.glowColor} group transition-all duration-300 hover:border-white/10`}>
+              <div className={`glass-card p-8 relative h-full flex flex-col justify-between overflow-hidden ${featuredCert.glowColor} group transition-all duration-300`}>
                 <div>
                   <div className="flex items-center gap-3 mb-6">
                     <span className="font-mono text-[9px] tracking-wider text-primary border border-primary/20 px-2 py-0.5 rounded font-semibold uppercase">
@@ -190,11 +186,11 @@ export default function Certifications() {
                   </div>
 
                   {/* Logo container */}
-                  <div className="h-16 w-16 rounded-xl border border-white/5 bg-white/2 flex items-center justify-center text-3xl mb-6 glow-primary">
+                  <div className="h-16 w-16 rounded-lg border border-cyan-900/10 bg-cyan-50 flex items-center justify-center text-3xl mb-6 glow-primary">
                     {featuredCert.logo}
                   </div>
 
-                  <h3 className="font-outfit text-xl md:text-2xl font-bold text-white mb-2 leading-tight">
+                  <h3 className="font-outfit text-xl md:text-2xl font-bold text-ink mb-2 leading-tight">
                     {featuredCert.name}
                   </h3>
                   <span className="text-sm text-slate-400 block mb-6">
@@ -212,7 +208,7 @@ export default function Certifications() {
                     href={featuredCert.verifyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-slate-400 hover:text-white text-xs transition-all duration-200"
+                    className="p-3 bg-white hover:bg-cyan-50 border border-cyan-900/10 rounded-full text-slate-500 hover:text-primary text-xs transition-all duration-200"
                     aria-label="Verify Certificate"
                   >
                     <FaExternalLinkAlt />
@@ -240,7 +236,7 @@ export default function Certifications() {
                     key={cert.id}
                     className="h-full"
                   >
-                    <div className={`glass-card p-6 border border-white/5 bg-white/1 relative h-full flex flex-col justify-between ${cert.glowColor} group transition-all duration-300 hover:border-white/10`}>
+                    <div className={`glass-card p-6 relative h-full flex flex-col justify-between ${cert.glowColor} group transition-all duration-300`}>
                       <div>
                         {/* Header metadata */}
                         <div className="flex items-center justify-between mb-4">
@@ -254,11 +250,11 @@ export default function Certifications() {
 
                         {/* Title and Logo */}
                         <div className="flex items-center gap-3.5 mb-4">
-                          <div className="p-2.5 bg-white/2 rounded-lg border border-white/5 text-lg">
+                          <div className="p-2.5 bg-cyan-50 rounded-md border border-cyan-900/10 text-lg">
                             {cert.logo}
                           </div>
                           <div>
-                            <h3 className="font-outfit text-sm font-bold text-white leading-tight">
+                            <h3 className="font-outfit text-sm font-bold text-ink leading-tight">
                               {cert.name}
                             </h3>
                             <span className="text-[11px] text-slate-500 mt-1 block">
@@ -278,7 +274,7 @@ export default function Certifications() {
                           href={cert.verifyUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 hover:text-white transition-colors duration-200 uppercase"
+                          className="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 hover:text-primary transition-colors duration-200 uppercase"
                         >
                           Verify <FaExternalLinkAlt className="text-[8px]" />
                         </a>

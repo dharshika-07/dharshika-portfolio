@@ -5,14 +5,14 @@ import useTypewriter from '../../hooks/useTypewriter'
 
 /**
  * Hero component represents the landing fold.
- * It shows a typewriter role description, premium Vercel-style typography,
+ * It shows a typewriter role description, coastal technical typography,
  * social connections, and custom call-to-actions.
  */
 export default function Hero() {
   const lenis = useLenis()
 
   // Custom typewriter words mapping roles
-  const roles = ['Aspiring Web Developer', 'Power BI Enthusiast', 'Data Analytics Learner']
+  const roles = ['AUV Systems Enthusiast', 'Marine-Tech Web Developer', 'Data Analytics Learner']
   const typedText = useTypewriter(roles, 90, 50, 2000)
 
   // Smooth scroll handler
@@ -56,12 +56,9 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#050505] pt-16"
+      className="relative min-h-screen w-full flex items-center justify-center overflow-hidden aurora-bg pt-24"
     >
-      {/* Decorative ambient neon orbs in background */}
-      <div className="absolute top-1/4 left-1/10 -z-10 h-[350px] w-[350px] rounded-full bg-primary/10 blur-[100px] animate-pulse-slow" />
-      <div className="absolute bottom-1/4 right-1/10 -z-10 h-[450px] w-[450px] rounded-full bg-secondary/8 blur-[120px]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 h-[600px] w-[600px] rounded-full bg-accent/3 blur-[140px] floating" />
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white to-transparent pointer-events-none" />
 
       {/* Hero content container */}
       <div className="section-container relative z-10 w-full text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-12">
@@ -76,13 +73,13 @@ export default function Hero() {
             variants={itemVariants}
             className="font-mono text-xs md:text-sm tracking-[0.25em] text-primary uppercase mb-4"
           >
-            Hi there, I'm
+            AUV Inspired Portfolio
           </motion.span>
 
           {/* Core Name */}
           <motion.h1
             variants={itemVariants}
-            className="font-outfit text-5xl md:text-8xl font-extrabold tracking-tight text-white mb-4 leading-none"
+            className="font-outfit text-5xl md:text-8xl font-extrabold tracking-tight text-ink mb-4 leading-none"
           >
             Dharshika <span className="text-gradient font-black">G</span>
           </motion.h1>
@@ -92,9 +89,9 @@ export default function Hero() {
             variants={itemVariants}
             className="h-10 md:h-12 flex items-center justify-center md:justify-start mb-6"
           >
-            <span className="font-outfit text-xl md:text-3xl font-medium text-slate-300">
+            <span className="font-outfit text-xl md:text-3xl font-medium text-slate-700">
               I am a{' '}
-              <span className="text-secondary font-semibold border-r-2 border-secondary/80 pr-1 animate-pulse">
+              <span className="text-primary font-semibold border-r-2 border-primary/80 pr-1 animate-pulse">
                 {typedText}
               </span>
             </span>
@@ -103,9 +100,9 @@ export default function Hero() {
           {/* Short narrative description */}
           <motion.p
             variants={itemVariants}
-            className="text-base md:text-lg font-light text-slate-400 leading-relaxed mb-8 max-w-lg"
+            className="text-base md:text-lg font-light text-muted leading-relaxed mb-8 max-w-xl"
           >
-            Building intelligent applications, interactive dashboards, and modern web experiences.
+            Building bright web interfaces, useful dashboards, and AI/data projects with a marine-tech mindset: clarity, precision, and real-world problem solving.
           </motion.p>
 
           {/* CTA Buttons row */}
@@ -116,14 +113,14 @@ export default function Hero() {
             <a
               href="#projects"
               onClick={(e) => handleScrollTo(e, '#projects')}
-              className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-[#050505] font-outfit font-bold rounded-lg text-sm transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] text-center glow-primary"
+              className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-primary to-accent text-white font-outfit font-bold rounded-md text-sm transition duration-300 hover:-translate-y-0.5 active:scale-[0.98] text-center shadow-lg shadow-cyan-700/15"
             >
               View Projects
             </a>
             <a
               href="#contact"
               onClick={(e) => handleScrollTo(e, '#contact')}
-              className="w-full sm:w-auto px-8 py-3.5 bg-white/5 text-white border border-white/10 hover:bg-white/10 font-outfit font-medium rounded-lg text-sm transition-all duration-300 hover:border-white/20 text-center"
+              className="w-full sm:w-auto px-8 py-3.5 bg-white text-ink border border-cyan-900/15 hover:border-primary/40 hover:text-primary font-outfit font-medium rounded-md text-sm transition-all duration-300 text-center shadow-sm"
             >
               Contact Me
             </a>
@@ -141,7 +138,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={social.label}
-                className="text-slate-400 hover:text-primary text-xl transition-colors duration-300"
+                className="text-slate-500 hover:text-primary text-xl transition-colors duration-300"
               >
                 {social.icon}
               </a>
@@ -149,23 +146,27 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Visual Showcase placeholder (To be replaced with Three.js scene later) */}
+        {/* Coastal AUV-inspired visual schematic */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: 'easeOut', delay: 0.6 }}
           className="relative h-[300px] w-[300px] md:h-[450px] md:w-[450px] flex items-center justify-center"
         >
-          {/* Glass frame mimicking mock canvas */}
-          <div className="absolute inset-0 glass-card flex flex-col items-center justify-center text-center p-8 border border-white/5 bg-white/1 glow-secondary floating">
-            <div className="h-40 w-40 rounded-full border border-primary/20 flex items-center justify-center bg-primary/2">
-              <span className="text-3xl text-primary animate-pulse font-mono font-bold">&lt; / &gt;</span>
+          <div className="absolute inset-0 glass-card flex flex-col items-center justify-center text-center p-8 glow-secondary floating overflow-hidden">
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(8,145,178,0.08),transparent_45%,rgba(16,185,129,0.10))]" />
+            <div className="relative h-48 w-48 rounded-full border border-primary/20 flex items-center justify-center bg-cyan-50">
+              <div className="absolute inset-4 rounded-full border border-dashed border-primary/30" />
+              <div className="absolute inset-10 rounded-full border border-accent/25" />
+              <div className="h-7 w-24 rounded-full bg-ink shadow-lg shadow-cyan-900/20" />
+              <div className="absolute right-12 top-20 h-4 w-4 rounded-full bg-accent" />
+              <div className="absolute left-9 top-24 h-1 w-28 bg-primary/80" />
             </div>
-            <p className="mt-6 text-xs font-mono tracking-widest text-slate-500 uppercase">
-              3D WebGL Canvas Layer
+            <p className="relative mt-6 text-xs font-mono tracking-widest text-primary uppercase">
+              AUV Data Interface
             </p>
-            <p className="text-[10px] text-slate-600 mt-2">
-              (Three.js Scene will mount here)
+            <p className="relative text-[10px] text-slate-500 mt-2">
+              sonar mapping / dashboard logic / web systems
             </p>
           </div>
         </motion.div>
@@ -180,7 +181,7 @@ export default function Hero() {
         onClick={(e) => handleScrollTo(e, '#about')}
       >
         <span className="font-mono text-[9px] tracking-[0.3em] text-slate-500 uppercase">Scroll</span>
-        <div className="h-8 w-5 rounded-full border border-slate-500/40 flex items-start justify-center p-1">
+        <div className="h-8 w-5 rounded-full border border-cyan-900/30 flex items-start justify-center p-1">
           <div className="h-2 w-1 rounded-full bg-primary animate-bounce" />
         </div>
       </motion.div>

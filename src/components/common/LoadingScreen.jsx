@@ -15,7 +15,7 @@ export default function LoadingScreen({ onComplete }) {
     // Simulate non-linear loading to mimic real asset parsing
     const interval = setInterval(() => {
       // Generate a dynamic step value based on current percentage
-      let increment = 1
+      let increment
       if (currentProgress < 30) {
         increment = Math.floor(Math.random() * 6) + 3 // Fast start (3-8%)
       } else if (currentProgress < 70) {
@@ -79,14 +79,14 @@ export default function LoadingScreen({ onComplete }) {
       initial="initial"
       animate="animate"
       exit="exit"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050505] select-none"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#f7fbfc] select-none"
     >
       <motion.div 
         variants={contentVariants}
         className="flex flex-col items-center px-6 text-center"
       >
         {/* Monogram / Logo */}
-        <div className="relative mb-8 flex h-16 w-16 items-center justify-center rounded-lg border border-white/5 bg-white/2 glow-secondary">
+        <div className="relative mb-8 flex h-16 w-16 items-center justify-center rounded-lg border border-cyan-900/10 bg-white glow-secondary">
           <span className="font-outfit text-2xl font-bold tracking-widest text-gradient">D</span>
           {/* Inner blinking dot */}
           <span className="absolute top-2 right-2 h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
@@ -94,17 +94,17 @@ export default function LoadingScreen({ onComplete }) {
 
         {/* Action text */}
         <p className="mb-2 font-mono text-xs tracking-[0.2em] text-slate-500 uppercase">
-          Initializing Portfolio
+          Preparing Portfolio
         </p>
 
         {/* Counter Number */}
-        <h1 className="font-outfit text-7xl md:text-8xl font-black tracking-tight text-slate-100 min-w-[200px] mb-6">
+        <h1 className="font-outfit text-7xl md:text-8xl font-black tracking-tight text-ink min-w-[200px] mb-6">
           {progress.toString().padStart(3, '0')}
           <span className="text-xl md:text-2xl font-semibold text-primary ml-1">%</span>
         </h1>
 
         {/* Linear Progress Bar */}
-        <div className="relative h-[2px] w-48 overflow-hidden rounded-full bg-white/10">
+        <div className="relative h-[2px] w-48 overflow-hidden rounded-full bg-cyan-900/10">
           <motion.div
             className="absolute top-0 left-0 h-full bg-gradient-to-r from-primary via-secondary to-accent"
             style={{ width: `${progress}%` }}
@@ -122,9 +122,9 @@ export default function LoadingScreen({ onComplete }) {
             transition={{ duration: 0.3 }}
             className="font-mono text-[10px] tracking-widest text-slate-400 uppercase"
           >
-            {progress < 40 && 'Fetching developer profile...'}
-            {progress >= 40 && progress < 80 && 'Loading 3D asset matrices...'}
-            {progress >= 80 && 'Compiling interactive experience...'}
+            {progress < 40 && 'Calibrating project signal...'}
+            {progress >= 40 && progress < 80 && 'Mapping analytics and web systems...'}
+            {progress >= 80 && 'Launching coastal interface...'}
           </motion.p>
         </div>
       </motion.div>

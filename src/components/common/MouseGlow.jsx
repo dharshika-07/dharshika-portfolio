@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * MouseGlow component creates a premium, glowing neon cursor follower.
+ * MouseGlow component creates a subtle coastal cursor follower.
  * It uses linear interpolation (lerp) inside a requestAnimationFrame loop
  * to glide smoothly behind the mouse, creating a high-performance (60fps) visual.
  */
@@ -63,9 +63,9 @@ export default function MouseGlow() {
   return (
     <div
       ref={glowRef}
-      className="pointer-events-none fixed top-0 left-0 z-30 hidden h-[450px] w-[450px] rounded-full opacity-70 mix-blend-screen blur-[60px] md:block"
+      className="pointer-events-none fixed top-0 left-0 z-30 hidden h-[360px] w-[360px] rounded-full opacity-60 mix-blend-multiply blur-[70px] md:block"
       style={{
-        background: 'radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, rgba(123, 97, 255, 0.12) 45%, rgba(0, 0, 0, 0) 70%)',
+        background: 'radial-gradient(circle, rgba(8, 145, 178, 0.12) 0%, rgba(16, 185, 129, 0.10) 48%, rgba(255, 255, 255, 0) 72%)',
         willChange: 'transform',
         transform: 'translate3d(-1000px, -1000px, 0)',
       }}

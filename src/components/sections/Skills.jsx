@@ -1,13 +1,13 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { 
-  FaJava, FaHtml5, FaCss3Alt, FaGitAlt, FaGithub, FaCode, FaBookOpen 
+  FaJava, FaHtml5, FaCss3Alt, FaGitAlt, FaGithub, FaCode 
 } from 'react-icons/fa'
 import { 
   SiMysql, SiC, SiJavascript, SiPhp 
 } from 'react-icons/si'
-import { MdDashboard, MdAutoAwesome } from 'react-icons/md'
-import { RiCpuLine, RiDatabase2Line } from 'react-icons/ri'
+import { MdDashboard } from 'react-icons/md'
+import { RiCpuLine } from 'react-icons/ri'
 import { TbChartInfographic } from 'react-icons/tb'
 
 /**
@@ -35,12 +35,12 @@ const marqueeSkills = [
   { name: 'PHP', icon: <SiPhp className="text-[#777BB4]" /> },
   { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
   { name: 'Power BI', icon: <PowerBiIcon className="text-[#F2C811] h-4 w-4" /> },
-  { name: 'Data Visualization', icon: <TbChartInfographic className="text-[#00FFA3]" /> },
-  { name: 'Dashboard Development', icon: <MdDashboard className="text-[#00E5FF]" /> },
+  { name: 'Data Visualization', icon: <TbChartInfographic className="text-[#10B981]" /> },
+  { name: 'Dashboard Development', icon: <MdDashboard className="text-[#0891B2]" /> },
   { name: 'Java', icon: <FaJava className="text-[#007396]" /> },
   { name: 'C', icon: <SiC className="text-[#A8B9CC]" /> },
   { name: 'Git', icon: <FaGitAlt className="text-[#F05032]" /> },
-  { name: 'GitHub', icon: <FaGithub className="text-[#FFF]" /> },
+  { name: 'GitHub', icon: <FaGithub className="text-[#082F49]" /> },
   { name: 'VS Code', icon: <FaCode className="text-[#007ACC]" /> },
 ]
 
@@ -163,7 +163,7 @@ function FloatingSkillCard({ card, index }) {
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className={`glass-card p-6 border border-white/5 bg-white/1 relative overflow-hidden h-full flex flex-col justify-between ${card.glowColor} group transition-all duration-300 hover:border-white/10`}
+        className={`glass-card p-6 relative overflow-hidden h-full flex flex-col justify-between ${card.glowColor} group transition-all duration-300`}
         style={{
           transformStyle: 'preserve-3d',
           transition: 'transform 0.15s ease-out',
@@ -172,22 +172,22 @@ function FloatingSkillCard({ card, index }) {
       >
         {/* Spot light hover cursor overlay */}
         <div 
-          className="card-spotlight absolute pointer-events-none rounded-full -translate-x-1/2 -translate-y-1/2 opacity-0 blur-[45px] transition-opacity duration-300 bg-white/6 h-[120px] w-[120px]"
+          className="card-spotlight absolute pointer-events-none rounded-full -translate-x-1/2 -translate-y-1/2 opacity-0 blur-[45px] transition-opacity duration-300 bg-cyan-200/30 h-[120px] w-[120px]"
           style={{ willChange: 'left, top' }}
         />
 
         <div className="relative z-10" style={{ transform: 'translateZ(30px)' }}>
           {/* Card title block */}
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-2 bg-white/2 rounded-lg text-slate-300 group-hover:text-primary transition-colors duration-300 text-base border border-white/5">
+            <div className="p-2 bg-cyan-50 rounded-md text-primary group-hover:text-accent transition-colors duration-300 text-base border border-cyan-900/10">
               {card.icon}
             </div>
-            <h3 className="font-outfit text-sm font-bold tracking-wide text-white">
+            <h3 className="font-outfit text-sm font-bold tracking-wide text-ink">
               {card.title}
             </h3>
           </div>
 
-          <p className="text-xs text-slate-400 font-light mb-6 leading-relaxed">
+          <p className="text-xs text-muted font-light mb-6 leading-relaxed">
             {card.desc}
           </p>
         </div>
@@ -197,7 +197,7 @@ function FloatingSkillCard({ card, index }) {
           {card.skills.map((skill) => (
             <span
               key={skill}
-              className="text-[10px] bg-white/3 border border-white/5 rounded-md px-2.5 py-1 text-slate-400 font-mono"
+              className="text-[10px] bg-cyan-50/80 border border-cyan-900/10 rounded-md px-2.5 py-1 text-slate-600 font-mono"
             >
               {skill}
             </span>
@@ -225,13 +225,10 @@ export default function Skills() {
   const firstRow = [...marqueeSkills, ...marqueeSkills]
   const secondRow = [...marqueeSkills].reverse().concat([...marqueeSkills].reverse())
 
-  // Floating background particles
-  const particles = Array.from({ length: 4 })
-
   return (
     <section
       id="skills"
-      className="relative min-h-screen w-full flex flex-col justify-center bg-[#050505] section-spacing overflow-hidden border-t border-white/5"
+      className="relative min-h-screen w-full flex flex-col justify-center bg-white section-spacing overflow-hidden border-t border-cyan-900/10"
     >
       {/* Scroll Keyframe style overrides injected directly in DOM */}
       <style>{`
@@ -251,10 +248,6 @@ export default function Skills() {
         }
       `}</style>
 
-      {/* Decorative glows */}
-      <div className="absolute top-1/3 left-0 -z-10 h-[300px] w-[300px] rounded-full bg-secondary/3 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-0 -z-10 h-[350px] w-[350px] rounded-full bg-primary/4 blur-[130px] pointer-events-none" />
-
       <div className="section-container relative z-10 w-full" ref={containerRef}>
         
         {/* Animated Title */}
@@ -267,8 +260,8 @@ export default function Skills() {
           <span className="font-mono text-xs md:text-sm tracking-[0.25em] text-primary uppercase mb-3 block">
             02 / Skills Experience
           </span>
-          <h2 className="font-outfit text-3xl md:text-5xl font-bold text-white tracking-wide">
-            Interactive skill landscape & framework grid.
+          <h2 className="font-outfit text-3xl md:text-5xl font-bold text-ink tracking-wide">
+            Skill landscape for web, data, and system thinking.
           </h2>
         </motion.div>
 
@@ -281,7 +274,7 @@ export default function Skills() {
               {firstRow.map((skill, index) => (
                 <div
                   key={`${skill.name}-row1-${index}`}
-                  className="flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/2 border border-white/5 text-slate-200 text-sm font-outfit font-medium hover:border-primary/20 hover:bg-white/5 transition-all duration-300"
+                  className="flex items-center gap-2.5 px-6 py-3 rounded-full bg-cyan-50 border border-cyan-900/10 text-slate-700 text-sm font-outfit font-medium hover:border-primary/30 hover:bg-white transition-all duration-300 shadow-sm"
                 >
                   <span className="text-base">{skill.icon}</span>
                   <span>{skill.name}</span>
@@ -296,7 +289,7 @@ export default function Skills() {
               {secondRow.map((skill, index) => (
                 <div
                   key={`${skill.name}-row2-${index}`}
-                  className="flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/2 border border-white/5 text-slate-200 text-sm font-outfit font-medium hover:border-secondary/20 hover:bg-white/5 transition-all duration-300"
+                  className="flex items-center gap-2.5 px-6 py-3 rounded-full bg-emerald-50 border border-emerald-900/10 text-slate-700 text-sm font-outfit font-medium hover:border-secondary/30 hover:bg-white transition-all duration-300 shadow-sm"
                 >
                   <span className="text-base">{skill.icon}</span>
                   <span>{skill.name}</span>

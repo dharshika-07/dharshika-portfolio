@@ -81,8 +81,8 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled ? 'glass-nav py-3' : 'bg-transparent py-5'
+        className={`fixed top-3 left-3 right-3 z-40 rounded-lg transition-all duration-300 ${
+          scrolled ? 'glass-nav py-3' : 'bg-white/75 py-4 backdrop-blur-xl border border-cyan-900/10 shadow-sm'
         }`}
       >
         <div className="section-container flex items-center justify-between">
@@ -90,9 +90,9 @@ export default function Navbar() {
           <a
             href="#hero"
             onClick={(e) => handleScrollTo(e, '#hero')}
-            className="group font-outfit text-xl font-bold tracking-tight text-white flex items-center gap-1.5"
+            className="group font-outfit text-xl font-bold tracking-tight text-ink flex items-center gap-1.5"
           >
-            <span className="h-2 w-2 rounded-full bg-primary group-hover:scale-150 transition-transform duration-300" />
+            <span className="h-2 w-2 rounded-full bg-accent group-hover:scale-150 transition-transform duration-300" />
             Dharshika <span className="text-primary">G</span>
           </a>
 
@@ -106,14 +106,14 @@ export default function Navbar() {
                   href={link.target}
                   onClick={(e) => handleScrollTo(e, link.target)}
                   className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 rounded-full ${
-                    isActive ? 'text-white' : 'text-slate-400 hover:text-white'
+                    isActive ? 'text-white' : 'text-slate-600 hover:text-primary'
                   }`}
                 >
                   {/* Sliding active highlight background */}
                   {isActive && (
                     <motion.span
                       layoutId="activeNavBackground"
-                      className="absolute inset-0 z-[-1] rounded-full bg-white/5 border border-white/5"
+                      className="absolute inset-0 z-[-1] rounded-full bg-gradient-to-r from-primary to-accent shadow-md shadow-cyan-700/15"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -126,7 +126,7 @@ export default function Navbar() {
           {/* Mobile Hamburguer Menu Trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="block md:hidden text-slate-300 hover:text-white transition-colors duration-200"
+            className="block md:hidden text-slate-700 hover:text-primary transition-colors duration-200"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <HiX className="h-6 w-6" /> : <HiMenuAlt3 className="h-6 w-6" />}
@@ -142,7 +142,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3, ease: 'easeInOut' }}
-            className="fixed inset-x-0 top-16 z-30 flex flex-col bg-[#050505]/95 border-b border-white/5 p-6 backdrop-blur-xl md:hidden"
+            className="fixed inset-x-3 top-20 z-30 flex flex-col rounded-lg bg-white/95 border border-cyan-900/10 p-6 shadow-xl shadow-cyan-900/10 backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-4">
               {navLinks.map((link, index) => {
@@ -155,8 +155,8 @@ export default function Navbar() {
                     key={link.label}
                     href={link.target}
                     onClick={(e) => handleScrollTo(e, link.target)}
-                    className={`py-2.5 text-base font-medium border-b border-white/2 transition-colors duration-200 ${
-                      isActive ? 'text-primary' : 'text-slate-400 hover:text-white'
+                    className={`py-2.5 text-base font-medium border-b border-cyan-900/10 transition-colors duration-200 ${
+                      isActive ? 'text-primary' : 'text-slate-600 hover:text-primary'
                     }`}
                   >
                     {link.label}

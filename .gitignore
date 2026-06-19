@@ -43,3 +43,6 @@ Thumbs.db
 
 # VS Code settings (optional)
 .vscode/
+
+# Local visual brainstorming companion
+.superpowers/

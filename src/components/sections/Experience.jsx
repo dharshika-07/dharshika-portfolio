@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { FaBriefcase } from 'react-icons/fa'
 import { TbChartInfographic } from 'react-icons/tb'
 import { SiPhp } from 'react-icons/si'
 
@@ -34,9 +33,9 @@ const experiences = [
       'Identified trends and anomaly patterns using analytics.',
       'Compiled dashboards to present reports to key stakeholders.'
     ],
-    icon: <TbChartInfographic className="text-[#00FFA3]" />,
+    icon: <TbChartInfographic className="text-[#10B981]" />,
     glowColor: 'glow-accent',
-    accentColor: '#00FFA3'
+    accentColor: '#10B981'
   },
   {
     company: 'Techsnapie Solutions',
@@ -49,9 +48,9 @@ const experiences = [
       'Designed normalized schemas and optimized database transactions.',
       'Integrated server APIs with modern frontend frameworks.'
     ],
-    icon: <SiPhp className="text-[#00E5FF] h-5 w-5" />,
+    icon: <SiPhp className="text-[#0891B2] h-5 w-5" />,
     glowColor: 'glow-primary',
-    accentColor: '#00E5FF'
+    accentColor: '#0891B2'
   },
   {
     company: 'Mindful AI',
@@ -90,12 +89,8 @@ export default function Experience() {
     <section
       id="experience"
       ref={containerRef}
-      className="relative min-h-screen w-full flex items-center justify-center bg-[#050505] section-spacing overflow-hidden border-t border-white/5"
+      className="relative min-h-screen w-full flex items-center justify-center coastal-band section-spacing overflow-hidden border-t border-cyan-900/10"
     >
-      {/* Decorative background lights */}
-      <div className="absolute top-1/4 left-1/10 -z-10 h-[300px] w-[300px] rounded-full bg-accent/3 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/10 -z-10 h-[350px] w-[350px] rounded-full bg-secondary/3 blur-[130px] pointer-events-none" />
-
       <div className="section-container relative z-10 w-full">
         
         {/* Title block */}
@@ -103,10 +98,10 @@ export default function Experience() {
           <span className="font-mono text-xs md:text-sm tracking-[0.25em] text-primary uppercase mb-3 block">
             03 / Experience
           </span>
-          <h2 className="font-outfit text-3xl md:text-5xl font-bold text-white tracking-wide">
+          <h2 className="font-outfit text-3xl md:text-5xl font-bold text-ink tracking-wide">
             My Professional Training Journey
           </h2>
-          <p className="text-slate-500 font-light text-sm max-w-md mx-auto mt-4 leading-relaxed">
+          <p className="text-muted font-light text-sm max-w-md mx-auto mt-4 leading-relaxed">
             Collaborating with teams, creating full-stack web applications, and visualization dashboard solutions.
           </p>
         </div>
@@ -115,7 +110,7 @@ export default function Experience() {
         <div className="relative max-w-4xl mx-auto pl-8 md:pl-0">
           
           {/* Vertical line running down behind items */}
-          <div className="absolute left-[15px] md:left-1/2 top-0 bottom-0 w-[2px] bg-white/10 -translate-x-1/2 rounded-full overflow-hidden">
+          <div className="absolute left-[15px] md:left-1/2 top-0 bottom-0 w-[2px] bg-cyan-900/10 -translate-x-1/2 rounded-full overflow-hidden">
             {/* Dynamic scroll progress fill line */}
             <motion.div
               style={{ scaleY, originY: 0 }}
@@ -136,7 +131,7 @@ export default function Experience() {
                   }`}
                 >
                   {/* Central Node Dot with glow ring */}
-                  <div className="absolute left-[-25px] md:left-1/2 top-4 md:top-auto md:-translate-x-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[#050505] border-2 border-white/10 group">
+                    <div className="absolute left-[-25px] md:left-1/2 top-4 md:top-auto md:-translate-x-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white border-2 border-cyan-900/10 shadow-md group">
                     <motion.div
                       initial={{ scale: 0.8 }}
                       whileInView={{ scale: 1 }}
@@ -159,17 +154,17 @@ export default function Experience() {
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className={`w-full md:w-[45%] ${exp.glowColor} group`}
                   >
-                    <div className="glass-card glass-card-hover p-6 border border-white/5 bg-white/1 relative flex flex-col h-full">
+                    <div className="glass-card glass-card-hover p-6 relative flex flex-col h-full">
                       {/* Card Header */}
                       <div className="flex items-center gap-3.5 mb-4">
-                        <div className="p-2.5 bg-white/2 rounded-lg border border-white/5 text-lg">
+                        <div className="p-2.5 bg-cyan-50 rounded-md border border-cyan-900/10 text-lg">
                           {exp.icon}
                         </div>
                         <div>
                           <span className="font-mono text-[10px] text-slate-500 block mb-0.5 uppercase tracking-wider">
                             {exp.period}
                           </span>
-                          <h3 className="font-outfit text-base font-bold text-white leading-tight">
+                          <h3 className="font-outfit text-base font-bold text-ink leading-tight">
                             {exp.company}
                           </h3>
                           <span className="text-xs text-primary font-medium">
@@ -179,7 +174,7 @@ export default function Experience() {
                       </div>
 
                       {/* Card Description */}
-                      <p className="text-xs text-slate-400 font-light leading-relaxed mb-4">
+                      <p className="text-xs text-muted font-light leading-relaxed mb-4">
                         {exp.desc}
                       </p>
 
@@ -188,7 +183,7 @@ export default function Experience() {
                         <strong className="text-[10px] font-mono tracking-widest text-slate-500 uppercase block mb-1">
                           Key Learnings
                         </strong>
-                        <ul className="list-disc pl-4 space-y-1 text-slate-400 font-light text-[11px] leading-snug">
+                        <ul className="list-disc pl-4 space-y-1 text-muted font-light text-[11px] leading-snug">
                           {exp.learnings.map((item) => (
                             <li key={item}>{item}</li>
                           ))}
@@ -200,7 +195,7 @@ export default function Experience() {
                         {exp.techs.map((tech) => (
                           <span
                             key={tech}
-                            className="text-[9px] bg-white/3 border border-white/5 px-2 py-0.5 rounded text-slate-500 font-mono"
+                            className="text-[9px] bg-cyan-50/80 border border-cyan-900/10 px-2 py-0.5 rounded text-slate-600 font-mono"
                           >
                             {tech}
                           </span>

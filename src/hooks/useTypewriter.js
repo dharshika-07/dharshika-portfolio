@@ -16,7 +16,12 @@ export default function useTypewriter(words, typingSpeed = 100, deletingSpeed = 
     let timer
     const fullWord = words[currentWordIndex]
 
-    if (isDeleting) {
+    if (isDeleting && currentText === '') {
+      timer = setTimeout(() => {
+        setIsDeleting(false)
+        setCurrentWordIndex((prevIndex) => (prevIndex + 1) % words.length)
+      }, deletingSpeed)
+    } else if (isDeleting) {
       // Deleting characters
       timer = setTimeout(() => {
         setCurrentText(fullWord.substring(0, currentText.length - 1))
@@ -31,9 +36,6 @@ export default function useTypewriter(words, typingSpeed = 100, deletingSpeed = 
     // Handle switching state (typing -> deleting, deleting -> next word)
     if (!isDeleting && currentText === fullWord) {
       timer = setTimeout(() => setIsDeleting(true), pauseDuration)
-    } else if (isDeleting && currentText === '') {
-      setIsDeleting(false)
-      setCurrentWordIndex((prevIndex) => (prevIndex + 1) % words.length)
     }
 
     return () => clearTimeout(timer)

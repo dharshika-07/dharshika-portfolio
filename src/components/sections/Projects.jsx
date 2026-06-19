@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { HiOutlineExternalLink, HiOutlineSparkles, HiOutlineChevronDown, HiOutlineChevronUp } from 'react-icons/hi'
-import { FaUsers, FaDatabase, FaClipboardList, FaShoppingBag, FaHeartbeat } from 'react-icons/fa'
-import { SiMysql } from 'react-icons/si'
+import { motion, AnimatePresence } from 'framer-motion'
+import { HiOutlineSparkles, HiOutlineChevronDown, HiOutlineChevronUp } from 'react-icons/hi'
+import { FaUsers, FaShoppingBag, FaHeartbeat } from 'react-icons/fa'
 
 // Centralized projects database
 const projectsData = [
@@ -24,7 +23,7 @@ const projectsData = [
     icon: <HiOutlineSparkles className="text-accent" />,
     isFeatured: true,
     glowColor: 'glow-accent',
-    accentColor: '#00FFA3'
+    accentColor: '#10B981'
   },
   {
     id: 'blood-bank',
@@ -44,7 +43,7 @@ const projectsData = [
     icon: <FaHeartbeat className="text-primary" />,
     isFeatured: false,
     glowColor: 'glow-primary',
-    accentColor: '#00E5FF'
+    accentColor: '#0891B2'
   },
   {
     id: 'flower-shop',
@@ -64,7 +63,7 @@ const projectsData = [
     icon: <FaShoppingBag className="text-secondary" />,
     isFeatured: false,
     glowColor: 'glow-secondary',
-    accentColor: '#7B61FF'
+    accentColor: '#14B8A6'
   }
 ]
 
@@ -76,7 +75,7 @@ function ProjectCard({ project }) {
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <div className={`glass-card p-6 border border-white/5 bg-white/1 relative flex flex-col justify-between ${project.glowColor} group transition-all duration-300 hover:border-white/10 h-full`}>
+    <div className={`glass-card p-6 relative flex flex-col justify-between ${project.glowColor} group transition-all duration-300 h-full`}>
       <div>
         {/* Card Header */}
         <div className="flex items-center justify-between mb-4">
@@ -93,22 +92,22 @@ function ProjectCard({ project }) {
 
         {/* Title and Icon */}
         <div className="flex items-center gap-3 mb-4">
-          <div className="p-2.5 bg-white/2 rounded-lg border border-white/5 text-base">
+          <div className="p-2.5 bg-cyan-50 rounded-md border border-cyan-900/10 text-base">
             {project.icon}
           </div>
-          <h3 className="font-outfit text-base font-bold text-white leading-tight">
+          <h3 className="font-outfit text-base font-bold text-ink leading-tight">
             {project.title}
           </h3>
         </div>
 
-        <p className="text-xs text-slate-400 font-light leading-relaxed mb-6">
+        <p className="text-xs text-muted font-light leading-relaxed mb-6">
           {project.desc}
         </p>
 
         {/* Collapsible Key Features Drawer */}
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex items-center gap-1.5 text-[10px] font-mono tracking-wider text-slate-500 uppercase hover:text-white transition-colors duration-200 mb-4"
+          className="flex cursor-pointer items-center gap-1.5 text-[10px] font-mono tracking-wider text-slate-500 uppercase hover:text-primary transition-colors duration-200 mb-4"
         >
           {expanded ? (
             <>
@@ -130,7 +129,7 @@ function ProjectCard({ project }) {
               transition={{ duration: 0.3, ease: 'easeInOut' }}
               className="overflow-hidden"
             >
-              <ul className="list-disc pl-4 space-y-1.5 mb-6 text-[11px] text-slate-400 font-light">
+              <ul className="list-disc pl-4 space-y-1.5 mb-6 text-[11px] text-muted font-light">
                 {project.features.map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
@@ -145,7 +144,7 @@ function ProjectCard({ project }) {
         {project.techs.map((tech) => (
           <span
             key={tech}
-            className="text-[9px] bg-white/3 border border-white/5 px-2 py-0.5 rounded text-slate-500 font-mono transition-colors duration-300 hover:text-white"
+            className="text-[9px] bg-cyan-50/80 border border-cyan-900/10 px-2 py-0.5 rounded text-slate-600 font-mono transition-colors duration-300 hover:text-primary"
           >
             {tech}
           </span>
@@ -167,7 +166,6 @@ function ProjectCard({ project }) {
  */
 export default function Projects() {
   const containerRef = useRef(null)
-  const isInView = useInView(containerRef, { once: true, margin: '-100px' })
 
   // Split featured project and standard applications
   const featuredProject = projectsData.find(p => p.isFeatured)
@@ -177,12 +175,8 @@ export default function Projects() {
     <section
       id="projects"
       ref={containerRef}
-      className="relative min-h-screen w-full flex items-center justify-center bg-[#050505] section-spacing overflow-hidden border-t border-white/5"
+      className="relative min-h-screen w-full flex items-center justify-center bg-white section-spacing overflow-hidden border-t border-cyan-900/10"
     >
-      {/* Decorative background lights */}
-      <div className="absolute top-1/3 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-accent/2 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-0 -z-10 h-[400px] w-[400px] rounded-full bg-secondary/3 blur-[140px] pointer-events-none" />
-
       <div className="section-container relative z-10 w-full">
         
         {/* Title Block */}
@@ -190,8 +184,8 @@ export default function Projects() {
           <span className="font-mono text-xs md:text-sm tracking-[0.25em] text-primary uppercase mb-3 block">
             04 / Projects Showcase
           </span>
-          <h2 className="font-outfit text-3xl md:text-5xl font-bold text-white tracking-wide">
-            Delivered Web & Ideation Solutions
+          <h2 className="font-outfit text-3xl md:text-5xl font-bold text-ink tracking-wide">
+            Delivered web, data, and ideation solutions.
           </h2>
         </div>
 
@@ -204,7 +198,8 @@ export default function Projects() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             className="mb-8"
           >
-            <div className={`glass-card p-6 md:p-10 border border-white/5 bg-white/1 relative overflow-hidden ${featuredProject.glowColor} group transition-all duration-300 hover:border-white/10`}>
+            <div className={`glass-card p-6 md:p-10 relative overflow-hidden ${featuredProject.glowColor} group transition-all duration-300`}>
+              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(8,145,178,0.07),transparent_48%,rgba(16,185,129,0.08))]" />
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 
                 {/* Featured Detail */}
@@ -220,7 +215,7 @@ export default function Projects() {
                       </span>
                     </div>
 
-                    <h3 className="font-outfit text-2xl md:text-4xl font-extrabold text-white mb-2 tracking-wide">
+                    <h3 className="font-outfit text-2xl md:text-4xl font-extrabold text-ink mb-2 tracking-wide">
                       {featuredProject.title}
                     </h3>
                     
@@ -228,7 +223,7 @@ export default function Projects() {
                       Role: {featuredProject.role}
                     </span>
 
-                    <p className="text-slate-400 font-light text-sm md:text-base leading-relaxed mb-6 max-w-xl">
+                    <p className="text-muted font-light text-sm md:text-base leading-relaxed mb-6 max-w-xl">
                       {featuredProject.desc}
                     </p>
 
@@ -237,7 +232,7 @@ export default function Projects() {
                       <strong className="text-[10px] font-mono tracking-widest text-slate-500 uppercase block mb-3">
                         Key Workflows & Contributions
                       </strong>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 list-none pl-0 text-xs text-slate-300 font-light">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 list-none pl-0 text-xs text-slate-700 font-light">
                         {featuredProject.features.map((feature, i) => (
                           <li key={i} className="flex items-center gap-2">
                             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -253,7 +248,7 @@ export default function Projects() {
                     {featuredProject.techs.map((tech) => (
                       <span
                         key={tech}
-                        className="text-[9px] bg-white/3 border border-white/5 px-2.5 py-1 rounded text-slate-500 font-mono transition-colors duration-300 hover:text-white"
+                            className="text-[9px] bg-white border border-cyan-900/10 px-2.5 py-1 rounded text-slate-600 font-mono transition-colors duration-300 hover:text-primary"
                       >
                         {tech}
                       </span>
@@ -263,12 +258,12 @@ export default function Projects() {
 
                 {/* Featured Interaction / Graphic */}
                 <div className="lg:col-span-5 flex items-center justify-center relative z-10 min-h-[220px]">
-                  <div className="glass-card p-6 w-full text-center flex flex-col items-center justify-center bg-white/1 border border-white/5 h-full relative overflow-hidden">
+                  <div className="soft-card p-6 w-full text-center flex flex-col items-center justify-center h-full relative overflow-hidden">
                     {/* Visual schematic representing ideation & teams */}
-                    <div className="h-20 w-20 rounded-full border-2 border-dashed border-accent/20 flex items-center justify-center bg-accent/2 animate-spin-slow mb-4">
+                    <div className="h-20 w-20 rounded-full border-2 border-dashed border-accent/30 flex items-center justify-center bg-emerald-50 mb-4">
                       <FaUsers className="text-accent text-2xl" />
                     </div>
-                    <span className="font-outfit text-sm font-bold text-white mb-1">
+                    <span className="font-outfit text-sm font-bold text-ink mb-1">
                       Design Thinking Framework
                     </span>
                     <p className="text-[10px] text-slate-500 font-mono">
