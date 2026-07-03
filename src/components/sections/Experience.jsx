@@ -1,11 +1,10 @@
 import { useRef } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { TbChartInfographic } from 'react-icons/tb'
-import { SiPhp } from 'react-icons/si'
+import { TbCode } from 'react-icons/tb'
+import { SiReact } from 'react-icons/si'
 
 /**
  * Custom inline SVG Component for Microsoft Power BI logo.
- * Prevents missing export compile crashes.
  */
 function PowerBiIcon({ className }) {
   return (
@@ -23,86 +22,83 @@ function PowerBiIcon({ className }) {
 // Experiences list data arranged chronologically
 const experiences = [
   {
-    company: 'InternPe',
-    role: 'Data Analyst Intern',
-    period: 'Feb 2025 - Mar 2025',
-    desc: 'Analyzed datasets and created descriptive models to extract operation insights.',
-    techs: ['Python', 'SQL', 'Data Analytics', 'Excel'],
+    company: 'Magizh Technologies',
+    role: 'Full Stack Developer Intern',
+    period: 'June 2026 - Present',
+    desc: 'Developing full-stack web applications and collaborating in Agile environments.',
+    techs: ['React.js', 'FastAPI', 'MySQL', 'REST APIs', 'Git'],
     learnings: [
-      'Cleaned and pre-processed raw operational datasets.',
-      'Identified trends and anomaly patterns using analytics.',
-      'Compiled dashboards to present reports to key stakeholders.'
+      'Developing full-stack web applications using React.js, FastAPI, MySQL, and REST APIs.',
+      'Building responsive user interfaces, implementing CRUD operations, and managing databases.',
+      'Collaborating in an Agile environment using Git, GitHub, Postman, and AI-assisted tools.'
     ],
-    icon: <TbChartInfographic className="text-[#10B981]" />,
-    glowColor: 'glow-accent',
-    accentColor: '#10B981'
-  },
-  {
-    company: 'Techsnapie Solutions',
-    role: 'Full Stack Development Intern',
-    period: 'Jun 2025 - Jul 2025',
-    desc: 'Developed and optimized responsive web applications, integrating PHP backends and MySQL databases.',
-    techs: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL'],
-    learnings: [
-      'Built interactive features and responsive layouts.',
-      'Designed normalized schemas and optimized database transactions.',
-      'Integrated server APIs with modern frontend frameworks.'
-    ],
-    icon: <SiPhp className="text-[#0891B2] h-5 w-5" />,
+    icon: <SiReact className="text-[#14B8A6] h-5 w-5" />,
     glowColor: 'glow-primary',
-    accentColor: '#0891B2'
+    accentColor: '#14B8A6'
   },
   {
     company: 'Mindful AI',
     role: 'Power BI Intern',
-    period: 'Jan 2026',
-    desc: 'Built analytical dashboards and automated data transformations for high-impact visual reports.',
-    techs: ['Power BI', 'DAX', 'Data Viz', 'Modeling'],
+    period: 'December 2025',
+    desc: 'Created interactive business reports and performed data transformations.',
+    techs: ['Power BI', 'Power Query', 'Data Cleaning', 'Data Viz'],
     learnings: [
-      'Designed interactive business reports with drill-down metrics.',
-      'Calculated DAX custom columns and measures.',
-      'Structured star-schema models to support visual filters.'
+      'Developed interactive Power BI dashboards and business reports.',
+      'Performed data cleaning and transformation using Power Query.',
+      'Created meaningful visualizations for business decision-making.'
     ],
-    icon: <PowerBiIcon className="text-[#F2C811] h-5 w-5" />,
+    icon: <PowerBiIcon className="text-[#06B6D4] h-5 w-5" />,
     glowColor: 'glow-secondary',
-    accentColor: '#F2C811'
+    accentColor: '#06B6D4'
+  },
+  {
+    company: 'Techsnapie Solutions',
+    role: 'Full Stack Development Intern',
+    period: 'May 2025',
+    desc: 'Built responsive user interfaces and robust backend functionalities.',
+    techs: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+    learnings: [
+      'Developed responsive web applications using HTML, CSS, JavaScript, PHP, and MySQL.',
+      'Built responsive user interfaces and backend functionalities.',
+      'Collaborated on developing dynamic web applications.'
+    ],
+    icon: <TbCode className="text-[#0ea5e9] h-5 w-5" />,
+    glowColor: 'glow-accent',
+    accentColor: '#0ea5e9'
   }
 ]
 
 /**
  * Experience component renders a scroll-bound career timeline.
- * Fades and fills progress indicator lines as the viewport scrolls.
  */
 export default function Experience() {
   const containerRef = useRef(null)
   
-  // Track scroll position of the section to fill the connector line
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start end', 'end center']
   })
 
-  // Create a spring configuration to smooth out scroll values
   const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 20 })
 
   return (
     <section
       id="experience"
       ref={containerRef}
-      className="relative min-h-screen w-full flex items-center justify-center coastal-band section-spacing overflow-hidden border-t border-cyan-900/10"
+      className="relative min-h-screen w-full flex items-center justify-center section-spacing overflow-hidden border-t border-teal-500/10 bg-[#0A0A0A]"
     >
       <div className="section-container relative z-10 w-full">
         
         {/* Title block */}
         <div className="mb-20 text-center">
           <span className="font-mono text-xs md:text-sm tracking-[0.25em] text-primary uppercase mb-3 block">
-            03 / Experience
+            02 / Experience
           </span>
           <h2 className="font-outfit text-3xl md:text-5xl font-bold text-ink tracking-wide">
-            My Professional Training Journey
+            Professional Journey
           </h2>
           <p className="text-muted font-light text-sm max-w-md mx-auto mt-4 leading-relaxed">
-            Collaborating with teams, creating full-stack web applications, and visualization dashboard solutions.
+            Collaborating with teams to build scalable web applications and intuitive data visualizations.
           </p>
         </div>
 
@@ -110,7 +106,7 @@ export default function Experience() {
         <div className="relative max-w-4xl mx-auto pl-8 md:pl-0">
           
           {/* Vertical line running down behind items */}
-          <div className="absolute left-[15px] md:left-1/2 top-0 bottom-0 w-[2px] bg-cyan-900/10 -translate-x-1/2 rounded-full overflow-hidden">
+          <div className="absolute left-[15px] md:left-1/2 top-0 bottom-0 w-[2px] bg-teal-500/10 -translate-x-1/2 rounded-full overflow-hidden">
             {/* Dynamic scroll progress fill line */}
             <motion.div
               style={{ scaleY, originY: 0 }}
@@ -131,7 +127,7 @@ export default function Experience() {
                   }`}
                 >
                   {/* Central Node Dot with glow ring */}
-                    <div className="absolute left-[-25px] md:left-1/2 top-4 md:top-auto md:-translate-x-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-white border-2 border-cyan-900/10 shadow-md group">
+                  <div className="absolute left-[-25px] md:left-1/2 top-4 md:top-auto md:-translate-x-1/2 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-[#111] border-2 border-teal-500/20 shadow-md group">
                     <motion.div
                       initial={{ scale: 0.8 }}
                       whileInView={{ scale: 1 }}
@@ -157,11 +153,11 @@ export default function Experience() {
                     <div className="glass-card glass-card-hover p-6 relative flex flex-col h-full">
                       {/* Card Header */}
                       <div className="flex items-center gap-3.5 mb-4">
-                        <div className="p-2.5 bg-cyan-50 rounded-md border border-cyan-900/10 text-lg">
+                        <div className="p-2.5 bg-[#111] rounded-md border border-teal-500/20 text-lg shadow-sm shadow-teal-500/10">
                           {exp.icon}
                         </div>
                         <div>
-                          <span className="font-mono text-[10px] text-slate-500 block mb-0.5 uppercase tracking-wider">
+                          <span className="font-mono text-[10px] text-slate-400 block mb-0.5 uppercase tracking-wider">
                             {exp.period}
                           </span>
                           <h3 className="font-outfit text-base font-bold text-ink leading-tight">
@@ -180,7 +176,7 @@ export default function Experience() {
 
                       {/* Learnings bullet list */}
                       <div className="mb-5 space-y-1.5">
-                        <strong className="text-[10px] font-mono tracking-widest text-slate-500 uppercase block mb-1">
+                        <strong className="text-[10px] font-mono tracking-widest text-slate-400 uppercase block mb-1">
                           Key Learnings
                         </strong>
                         <ul className="list-disc pl-4 space-y-1 text-muted font-light text-[11px] leading-snug">
@@ -195,7 +191,7 @@ export default function Experience() {
                         {exp.techs.map((tech) => (
                           <span
                             key={tech}
-                            className="text-[9px] bg-cyan-50/80 border border-cyan-900/10 px-2 py-0.5 rounded text-slate-600 font-mono"
+                            className="text-[9px] bg-[#111] border border-teal-500/20 px-2 py-0.5 rounded text-slate-300 font-mono"
                           >
                             {tech}
                           </span>
@@ -210,7 +206,7 @@ export default function Experience() {
                     </div>
                   </motion.div>
 
-                  {/* Desktop Spacing Placeholder (Left side indicator when item is on the right) */}
+                  {/* Desktop Spacing Placeholder */}
                   <div className="hidden md:block w-[45%]" />
                 </div>
               )

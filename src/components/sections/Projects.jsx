@@ -1,85 +1,77 @@
 import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HiOutlineSparkles, HiOutlineChevronDown, HiOutlineChevronUp } from 'react-icons/hi'
-import { FaUsers, FaShoppingBag, FaHeartbeat } from 'react-icons/fa'
+import { HiOutlineSparkles, HiOutlineChevronDown, HiOutlineChevronUp, HiOutlineDatabase } from 'react-icons/hi'
+import { FaHeartbeat, FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
 
-// Centralized projects database
 const projectsData = [
   {
-    id: 'inflection-ai',
-    title: 'Inflection AI',
-    role: 'Team Lead & Ideator',
-    date: 'June 2025',
-    category: 'AI & Accessibility Concept',
-    status: 'Concept Published',
-    desc: 'Applied Design Thinking methodologies to discover real-world user pain points and design a conceptual AI-driven accessibility and mental well-being solution.',
-    techs: ['Design Thinking', 'Empathy Mapping', 'User Research', 'UI Mockups'],
+    id: 'student-management',
+    title: 'Student Management System',
+    role: 'Full Stack Developer',
+    date: 'Ongoing',
+    category: 'Full Stack Web Application',
+    status: 'In Progress',
+    desc: 'A complete full-stack web portal managing student records and operations.',
+    techs: ['React.js', 'FastAPI', 'REST APIs', 'Postman', 'Git/GitHub'],
     features: [
-      'Conducted extensive user research & empathy mapping.',
-      'Designed a model focused on cognitive accessibility.',
-      'Formulated mental well-being conversational workflows.',
-      'Led team coordination, sprints, and presentation slides.'
+      'Built a full-stack Student Management System using React.js, FastAPI',
+      'Developed REST APIs, implemented CRUD operations, and designed UI.',
+      'Used Postman for API testing and Git/GitHub for version control.'
     ],
-    icon: <HiOutlineSparkles className="text-accent" />,
+    icon: <HiOutlineDatabase className="text-primary" />,
     isFeatured: true,
-    glowColor: 'glow-accent',
-    accentColor: '#10B981'
+    glowColor: 'glow-primary',
+    accentColor: '#14B8A6'
   },
   {
     id: 'blood-bank',
     title: 'Blood Bank Management System',
-    role: 'Full Stack Developer',
-    date: 'July 2025 - Dec 2025',
-    category: 'Full Stack Web Application',
-    status: 'Operational',
-    desc: 'A complete full-stack web portal managing blood donor registries, blood group inventory stocks, and emergency request channels.',
-    techs: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL'],
-    features: [
-      'Interactive donor registration and search system.',
-      'Real-time emergency blood requests from hospitals.',
-      'Automated database connectivity for blood count tracking.',
-      'Mobile-responsive layout optimized for visual clarity.'
-    ],
-    icon: <FaHeartbeat className="text-primary" />,
-    isFeatured: false,
-    glowColor: 'glow-primary',
-    accentColor: '#0891B2'
-  },
-  {
-    id: 'flower-shop',
-    title: 'Online Flower Shop',
-    role: 'Full Stack Developer',
-    date: 'Aug 2025 - Nov 2025',
-    category: 'E-Commerce Platform',
+    role: 'Developer',
+    date: 'Completed',
+    category: 'Web Application & AI',
     status: 'Completed',
-    desc: 'An online storefront that manages inventory databases, catalog updates, and order placement configurations.',
-    techs: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL'],
+    desc: 'A responsive application designed to streamline blood bank management processes with accessibility in mind.',
+    techs: ['Design Thinking', 'Empathy Mapping', 'AI Solutions'],
     features: [
-      'Product catalog panel with category filtration.',
-      'Customer order request tracker & order management system.',
-      'Transactional database logging with PHP/MySQL.',
-      'Responsive design ensuring fluid desktop & mobile layouts.'
+      'Developed a responsive blood bank management application.',
+      'Applied Design Thinking methodology during development.',
+      'Conducted user research and empathy mapping.',
+      'Designed an AI-based accessibility solution.'
     ],
-    icon: <FaShoppingBag className="text-secondary" />,
+    icon: <FaHeartbeat className="text-secondary" />,
     isFeatured: false,
     glowColor: 'glow-secondary',
-    accentColor: '#14B8A6'
+    accentColor: '#06B6D4'
+  },
+  {
+    id: 'infection-ai',
+    title: 'Infection AI Challenge',
+    role: 'Ideator',
+    date: 'Completed',
+    category: 'AI Concept & Solution',
+    status: 'Completed',
+    desc: 'An AI-driven solution addressing accessibility challenges through design thinking.',
+    techs: ['AI', 'Design Thinking', 'Problem Solving'],
+    features: [
+      'Developed an AI-driven accessibility solution using Design Thinking.',
+      'Identified real-world challenges and proposed innovative solutions.',
+      'Focused on user-centric design methodologies.'
+    ],
+    icon: <HiOutlineSparkles className="text-accent" />,
+    isFeatured: false,
+    glowColor: 'glow-accent',
+    accentColor: '#0ea5e9'
   }
 ]
 
-/**
- * ProjectCard component represents the interactive secondary project cards.
- * It features a expand/collapse button showing more features and learnings.
- */
 function ProjectCard({ project }) {
   const [expanded, setExpanded] = useState(false)
 
   return (
     <div className={`glass-card p-6 relative flex flex-col justify-between ${project.glowColor} group transition-all duration-300 h-full`}>
       <div>
-        {/* Card Header */}
         <div className="flex items-center justify-between mb-4">
-          <span className="font-mono text-[9px] tracking-wider text-slate-500 uppercase">
+          <span className="font-mono text-[9px] tracking-wider text-slate-400 uppercase">
             {project.category}
           </span>
           <span 
@@ -90,9 +82,8 @@ function ProjectCard({ project }) {
           </span>
         </div>
 
-        {/* Title and Icon */}
         <div className="flex items-center gap-3 mb-4">
-          <div className="p-2.5 bg-cyan-50 rounded-md border border-cyan-900/10 text-base">
+          <div className="p-2.5 bg-[#111] rounded-md border border-teal-500/20 text-base shadow-sm">
             {project.icon}
           </div>
           <h3 className="font-outfit text-base font-bold text-ink leading-tight">
@@ -104,19 +95,14 @@ function ProjectCard({ project }) {
           {project.desc}
         </p>
 
-        {/* Collapsible Key Features Drawer */}
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex cursor-pointer items-center gap-1.5 text-[10px] font-mono tracking-wider text-slate-500 uppercase hover:text-primary transition-colors duration-200 mb-4"
+          className="flex cursor-pointer items-center gap-1.5 text-[10px] font-mono tracking-wider text-slate-400 uppercase hover:text-primary transition-colors duration-200 mb-4"
         >
           {expanded ? (
-            <>
-              Hide Features <HiOutlineChevronUp />
-            </>
+            <>Hide Features <HiOutlineChevronUp /></>
           ) : (
-            <>
-              View Features <HiOutlineChevronDown />
-            </>
+            <>View Features <HiOutlineChevronDown /></>
           )}
         </button>
 
@@ -139,35 +125,31 @@ function ProjectCard({ project }) {
         </AnimatePresence>
       </div>
 
-      {/* Tech Tags */}
-      <div className="flex flex-wrap gap-1.5 mt-auto relative z-10">
-        {project.techs.map((tech) => (
-          <span
-            key={tech}
-            className="text-[9px] bg-cyan-50/80 border border-cyan-900/10 px-2 py-0.5 rounded text-slate-600 font-mono transition-colors duration-300 hover:text-primary"
-          >
-            {tech}
-          </span>
-        ))}
+      <div className="flex flex-col gap-4 mt-auto relative z-10">
+        <div className="flex flex-wrap gap-1.5">
+          {project.techs.map((tech) => (
+            <span key={tech} className="text-[9px] bg-[#111] border border-teal-500/20 px-2 py-0.5 rounded text-slate-300 font-mono transition-colors duration-300 hover:text-primary">
+              {tech}
+            </span>
+          ))}
+        </div>
+        <div className="flex items-center gap-3 pt-2">
+          <a href="https://github.com/dharshika-07" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[10px] uppercase font-mono tracking-wider text-slate-400 hover:text-primary transition-colors">
+            <FaGithub /> GitHub
+          </a>
+          <a href="#" className="flex items-center gap-1.5 text-[10px] uppercase font-mono tracking-wider text-slate-400 hover:text-primary transition-colors">
+            <FaExternalLinkAlt /> Live Demo
+          </a>
+        </div>
       </div>
 
-      {/* Ambient bottom line glow */}
-      <div 
-        className="h-[2px] w-0 absolute bottom-0 left-0 rounded-b-full transition-all duration-500 ease-out group-hover:w-full"
-        style={{ backgroundColor: project.accentColor }}
-      />
+      <div className="h-[2px] w-0 absolute bottom-0 left-0 rounded-b-full transition-all duration-500 ease-out group-hover:w-full" style={{ backgroundColor: project.accentColor }} />
     </div>
   )
 }
 
-/**
- * Projects component displays Dharshika's key development projects.
- * Focuses on a large spotlight for Inflection AI and grid panels for web databases.
- */
 export default function Projects() {
   const containerRef = useRef(null)
-
-  // Split featured project and standard applications
   const featuredProject = projectsData.find(p => p.isFeatured)
   const secondaryProjects = projectsData.filter(p => !p.isFeatured)
 
@@ -175,21 +157,19 @@ export default function Projects() {
     <section
       id="projects"
       ref={containerRef}
-      className="relative min-h-screen w-full flex items-center justify-center bg-white section-spacing overflow-hidden border-t border-cyan-900/10"
+      className="relative min-h-screen w-full flex items-center justify-center bg-[#0A0A0A] section-spacing overflow-hidden border-t border-teal-500/10"
     >
       <div className="section-container relative z-10 w-full">
         
-        {/* Title Block */}
         <div className="mb-16 text-center md:text-left">
           <span className="font-mono text-xs md:text-sm tracking-[0.25em] text-primary uppercase mb-3 block">
             04 / Projects Showcase
           </span>
           <h2 className="font-outfit text-3xl md:text-5xl font-bold text-ink tracking-wide">
-            Delivered web, data, and ideation solutions.
+            Delivered web, AI, and ideation solutions.
           </h2>
         </div>
 
-        {/* Featured Project Spotlight */}
         {featuredProject && (
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -199,18 +179,16 @@ export default function Projects() {
             className="mb-8"
           >
             <div className={`glass-card p-6 md:p-10 relative overflow-hidden ${featuredProject.glowColor} group transition-all duration-300`}>
-              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(8,145,178,0.07),transparent_48%,rgba(16,185,129,0.08))]" />
+              <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(20,184,166,0.05),transparent_48%,rgba(6,182,212,0.05))]" />
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 
-                {/* Featured Detail */}
                 <div className="lg:col-span-7 flex flex-col justify-between relative z-10">
                   <div>
-                    {/* Header tags */}
                     <div className="flex items-center gap-3 mb-6">
                       <span className="font-mono text-[10px] tracking-wider text-accent border border-accent/20 px-2 py-0.5 rounded font-semibold uppercase">
                         Spotlight Featured
                       </span>
-                      <span className="font-mono text-[10px] text-slate-500">
+                      <span className="font-mono text-[10px] text-slate-400">
                         {featuredProject.date}
                       </span>
                     </div>
@@ -227,15 +205,14 @@ export default function Projects() {
                       {featuredProject.desc}
                     </p>
 
-                    {/* Features list */}
                     <div className="space-y-2 mb-8">
-                      <strong className="text-[10px] font-mono tracking-widest text-slate-500 uppercase block mb-3">
+                      <strong className="text-[10px] font-mono tracking-widest text-slate-400 uppercase block mb-3">
                         Key Workflows & Contributions
                       </strong>
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 list-none pl-0 text-xs text-slate-700 font-light">
+                      <ul className="grid grid-cols-1 sm:grid-cols-1 gap-x-6 gap-y-2 list-none pl-0 text-xs text-slate-300 font-light">
                         {featuredProject.features.map((feature, i) => (
-                          <li key={i} className="flex items-center gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                          <li key={i} className="flex items-start gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-accent mt-1 shrink-0" />
                             {feature}
                           </li>
                         ))}
@@ -243,57 +220,53 @@ export default function Projects() {
                     </div>
                   </div>
 
-                  {/* Tech stack */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {featuredProject.techs.map((tech) => (
-                      <span
-                        key={tech}
-                            className="text-[9px] bg-white border border-cyan-900/10 px-2.5 py-1 rounded text-slate-600 font-mono transition-colors duration-300 hover:text-primary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {featuredProject.techs.map((tech) => (
+                        <span key={tech} className="text-[9px] bg-[#111] border border-teal-500/20 px-2.5 py-1 rounded text-slate-300 font-mono transition-colors duration-300 hover:text-primary">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-4 pt-2">
+                      <a href="https://github.com/dharshika-07" target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs uppercase font-mono tracking-wider text-slate-300 hover:text-primary transition-colors border border-slate-700 hover:border-primary px-3 py-1.5 rounded">
+                        <FaGithub /> View Code
+                      </a>
+                      <a href="#" className="flex items-center gap-2 text-xs uppercase font-mono tracking-wider text-slate-300 hover:text-primary transition-colors border border-slate-700 hover:border-primary px-3 py-1.5 rounded">
+                        <FaExternalLinkAlt /> Live Demo
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                {/* Featured Interaction / Graphic */}
                 <div className="lg:col-span-5 flex items-center justify-center relative z-10 min-h-[220px]">
-                  <div className="soft-card p-6 w-full text-center flex flex-col items-center justify-center h-full relative overflow-hidden">
-                    {/* Visual schematic representing ideation & teams */}
-                    <div className="h-20 w-20 rounded-full border-2 border-dashed border-accent/30 flex items-center justify-center bg-emerald-50 mb-4">
-                      <FaUsers className="text-accent text-2xl" />
+                  <div className="soft-card bg-[#111] p-6 w-full text-center flex flex-col items-center justify-center h-full relative overflow-hidden shadow-lg shadow-teal-500/5 border border-teal-500/20">
+                    <div className="h-20 w-20 rounded-full border-2 border-dashed border-accent/30 flex items-center justify-center bg-[#1a1a1a] mb-4">
+                      <HiOutlineDatabase className="text-accent text-3xl" />
                     </div>
                     <span className="font-outfit text-sm font-bold text-ink mb-1">
-                      Design Thinking Framework
+                      Full Stack Architecture
                     </span>
-                    <p className="text-[10px] text-slate-500 font-mono">
-                      Empathy Mapping &bull; User Research &bull; Prototypes
+                    <p className="text-[10px] text-slate-400 font-mono">
+                      React.js &bull; FastAPI &bull; APIs
                     </p>
                   </div>
                 </div>
 
               </div>
 
-              {/* Ambient bottom line glow */}
-              <div 
-                className="h-[2px] w-0 absolute bottom-0 left-0 rounded-b-full transition-all duration-500 ease-out group-hover:w-full"
-                style={{ backgroundColor: featuredProject.accentColor }}
-              />
+              <div className="h-[2px] w-0 absolute bottom-0 left-0 rounded-b-full transition-all duration-500 ease-out group-hover:w-full" style={{ backgroundColor: featuredProject.accentColor }} />
             </div>
           </motion.div>
         )}
 
-        {/* Secondary Projects Grid Row */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
           variants={{
             hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: { staggerChildren: 0.15 }
-            }
+            visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
           }}
           className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
         >
@@ -302,11 +275,7 @@ export default function Projects() {
               key={project.id}
               variants={{
                 hidden: { opacity: 0, y: 30 },
-                visible: { 
-                  opacity: 1, 
-                  y: 0, 
-                  transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } 
-                }
+                visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } }
               }}
               className="h-full"
             >

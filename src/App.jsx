@@ -10,6 +10,7 @@ import Skills from './components/sections/Skills'
 import Experience from './components/sections/Experience'
 import Projects from './components/sections/Projects'
 import Certifications from './components/sections/Certifications'
+import Education from './components/sections/Education'
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -48,19 +49,21 @@ export default function App() {
               <Projects />
 
               <Certifications />
+              
+              <Education />
 
-              <section id="contact" className="min-h-screen flex items-center justify-center section-spacing border-t border-cyan-900/10 coastal-band">
-                <div className="glass-card p-10 md:p-12 max-w-xl text-center glow-accent">
+              <section id="contact" className="min-h-screen flex items-center justify-center section-spacing border-t border-teal-500/10 bg-[#0A0A0A]">
+                <div className="glass-card p-10 md:p-12 max-w-xl text-center glow-accent border border-teal-500/20 shadow-lg shadow-teal-500/5">
                   <span className="font-mono text-xs tracking-[0.25em] text-primary uppercase mb-3 block">
-                    06 / Contact
+                    07 / Contact
                   </span>
                   <h2 className="text-3xl md:text-4xl font-bold text-ink mb-4 font-outfit">Let us build something useful.</h2>
                   <p className="text-muted font-light text-sm leading-relaxed mb-8">
-                    Open to web development, analytics dashboards, and AI-driven project collaborations.
+                    Open to full-stack web development and AI-driven project collaborations.
                   </p>
                   <a
-                    href="mailto:dharshikag@example.com"
-                    className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-bold text-white shadow-lg shadow-cyan-700/15 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                    href="mailto:dharshikag2006@gmail.com"
+                    className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-bold text-white shadow-lg shadow-teal-500/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl"
                   >
                     Email Me
                   </a>
@@ -69,9 +72,9 @@ export default function App() {
             </main>
 
             {/* Global Footer (Rendered at layout base) */}
-            <footer className="py-8 border-t border-cyan-900/10 bg-white text-center text-xs text-slate-500 font-mono">
+            <footer className="py-8 border-t border-teal-500/10 bg-[#0A0A0A] text-center text-xs text-slate-500 font-mono">
               <div className="section-container">
-                &copy; {new Date().getFullYear()} Dharshika G. Coastal portfolio experience.
+                &copy; {new Date().getFullYear()} Dharshika G. Portfolio.
               </div>
             </footer>
           </div>

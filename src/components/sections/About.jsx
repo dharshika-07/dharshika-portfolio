@@ -1,7 +1,6 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { HiOutlineLightBulb, HiOutlineAcademicCap, HiOutlineBriefcase } from 'react-icons/hi'
-import { useEffect, useState } from 'react'
+import { HiOutlineBriefcase, HiOutlineCode } from 'react-icons/hi'
 
 /**
  * AnimatedCounter component counts up smoothly from 0 to a target number
@@ -12,7 +11,6 @@ function AnimatedCounter({ value, duration = 1.2 }) {
   const elementRef = useRef(null)
   const isInView = useInView(elementRef, { once: true, margin: '-50px' })
 
-  // Extract clean number and suffix (like "+")
   const numericValue = parseInt(value, 10)
   const isPlus = value.toString().includes('+')
 
@@ -25,7 +23,6 @@ function AnimatedCounter({ value, duration = 1.2 }) {
 
     const timer = setInterval(() => {
       step++
-      // Quadratic ease-out formula for a smoother finish
       const progress = step / totalSteps
       const easeProgress = 1 - Math.pow(1 - progress, 2)
       const current = Math.round(numericValue * easeProgress)
@@ -50,20 +47,18 @@ function AnimatedCounter({ value, duration = 1.2 }) {
 }
 
 /**
- * About component outlines Dharshika's professional identity, CSE academic background,
- * patents, and publications.
+ * About component outlines Dharshika's professional identity
  */
 export default function About() {
   const containerRef = useRef(null)
   const textInView = useInView(containerRef, { once: true, margin: '-100px' })
 
   const stats = [
-    { label: 'Internships', value: '3', desc: 'InternPe, Techsnapie, Mindful AI' },
-    { label: 'Major Projects', value: '2', desc: 'Inflection AI & DonorHub' },
-    { label: 'Certifications', value: '6+', desc: 'Microsoft, Oracle, Techsnapie, Java' },
+    { label: 'Internships', value: '3', desc: 'Magizh, Mindful AI, Techsnapie' },
+    { label: 'Key Projects', value: '3', desc: 'Full Stack & AI focused' },
+    { label: 'Certifications', value: '4', desc: 'Microsoft, Oracle, NPTEL' },
   ]
 
-  // Animations config
   const textVariants = {
     hidden: { opacity: 0, y: 30 },
     visible: { 
@@ -93,10 +88,9 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative min-h-screen w-full flex items-center justify-center coastal-section section-spacing overflow-hidden border-t border-cyan-900/10"
+      className="relative min-h-screen w-full flex items-center justify-center section-spacing overflow-hidden border-t border-teal-500/10 bg-[#0A0A0A]"
     >
       <div className="section-container relative z-10 w-full" ref={containerRef}>
-        {/* Section title */}
         <motion.div
           initial="hidden"
           animate={textInView ? 'visible' : 'hidden'}
@@ -107,11 +101,10 @@ export default function About() {
             01 / About Me
           </span>
           <h2 className="font-outfit text-3xl md:text-5xl font-bold text-ink tracking-wide">
-            Designing web systems, data insights, and intelligent marine-tech ideas.
+            Building scalable solutions with modern web technologies.
           </h2>
         </motion.div>
 
-        {/* Two column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Left Column: Personal Narrative */}
@@ -122,23 +115,17 @@ export default function About() {
             className="lg:col-span-6 space-y-6 text-muted font-light text-base md:text-lg leading-relaxed text-justify"
           >
             <p>
-              I am a <span className="text-ink font-semibold">Computer Science Engineering Student</span> at SNS College of Engineering, 
-              passionate about building robust web applications and structuring database solutions. 
-              My expertise covers web development—from crafting responsive frontends with HTML5, CSS3, and JavaScript 
-              to integrating relational database systems with PHP and MySQL.
+              I am a motivated <span className="text-ink font-semibold">Computer Science and Engineering student</span> with hands-on experience in Full Stack Web Development. I specialize in building responsive web applications using React.js, FastAPI, Tailwind CSS, and MySQL.
             </p>
             <p>
-              In addition to web programming, I am a dedicated <span className="text-ink font-semibold">Power BI Enthusiast</span>. 
-              I design analytical KPI dashboards that translate complex business records into interactive visual reports. 
-              My analytical curiosity drives me as a <span className="text-ink font-semibold">Data Analytics Learner</span>, constantly exploring data visualization structures and reporting methods to solve complex business queries.
+              My expertise includes developing RESTful APIs, integrating frontend and backend systems, and collaborating in Agile environments using Git and GitHub. Additionally, I am skilled in Power BI dashboard development, API testing with Postman, and leveraging <span className="text-ink font-semibold">AI-assisted development tools</span> like Cursor AI to enhance productivity.
             </p>
             <p>
-              Equipped with a solid problem-solving mindset and time-management skills, I approach every challenge with strategic planning and collaboration. 
-              My goal is to develop applications that sit at the intersection of visual precision and scalable code.
+              I am passionate about solving real-world problems through scalable software solutions and continuously expanding my technical expertise to deliver high-quality products.
             </p>
           </motion.div>
 
-          {/* Right Column: Statistics and Credentials Grid */}
+          {/* Right Column: Statistics Grid and Highlights */}
           <div className="lg:col-span-6 w-full">
             <motion.div
               initial="hidden"
@@ -158,101 +145,53 @@ export default function About() {
                   <span className="font-outfit text-xs font-semibold text-ink tracking-wider mb-2">
                     {stat.label}
                   </span>
-                  <p className="text-[10px] text-slate-500 font-mono leading-tight">
+                  <p className="text-[10px] text-slate-400 font-mono leading-tight">
                     {stat.desc}
                   </p>
                 </motion.div>
               ))}
             </motion.div>
 
-            {/* Patent and Publication Showcase */}
+            {/* Highlights */}
             <motion.div
               initial="hidden"
               animate={textInView ? 'visible' : 'hidden'}
               variants={gridVariants}
               className="space-y-4"
             >
-              {/* Product Patent */}
-              <motion.div
-                variants={cardVariants}
-                className="glass-card glass-card-hover p-6 flex gap-4 items-start border-l-2 border-l-accent/60"
-              >
-                <div className="p-3 bg-emerald-50 rounded-md text-accent text-xl mt-1">
-                  <HiOutlineLightBulb />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="font-mono text-[9px] tracking-wider text-accent border border-accent/20 px-2 py-0.5 rounded uppercase font-semibold">
-                      Patent Published
-                    </span>
-                    <span className="font-mono text-[9px] text-slate-500">2026</span>
-                  </div>
-                  <h4 className="font-outfit text-sm font-bold text-ink mb-2 leading-snug">
-                    Predictive Earthquake ML Evaluation System
-                  </h4>
-                  <p className="text-xs text-muted font-light leading-relaxed">
-                    Developed an integrated machine learning system designed to evaluate predictive earthquake impacts, 
-                    performing structural risk assessments to secure modern infrastructures.
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Journal Publication */}
-              <motion.div
-                variants={cardVariants}
-                className="glass-card glass-card-hover p-6 flex gap-4 items-start border-l-2 border-l-secondary/60"
-              >
-                <div className="p-3 bg-teal-50 rounded-md text-secondary text-xl mt-1">
-                  <HiOutlineAcademicCap />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="font-mono text-[9px] tracking-wider text-secondary border border-secondary/20 px-2 py-0.5 rounded uppercase font-semibold">
-                      Journal Publication
-                    </span>
-                    <span className="font-mono text-[9px] text-slate-500">ResearchGate</span>
-                  </div>
-                  <h4 className="font-outfit text-sm font-bold text-ink mb-2 leading-snug">
-                    Synergetic Drug Coated Titanium Implant Coating
-                  </h4>
-                  <p className="text-xs text-muted font-light leading-relaxed">
-                    Co-authored medical biomaterial research detailing titanium implants coating methods 
-                    using synergetic drugs to resist bacterial pathogen colonization.
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Internships detailed card list */}
               <motion.div
                 variants={cardVariants}
                 className="glass-card glass-card-hover p-6 flex gap-4 items-start border-l-2 border-l-primary/60"
               >
-                <div className="p-3 bg-cyan-50 rounded-md text-primary text-xl mt-1">
-                  <HiOutlineBriefcase />
+                <div className="p-3 bg-[#111] rounded-md text-primary text-xl mt-1 shadow-sm shadow-teal-500/10">
+                  <HiOutlineCode />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <span className="font-mono text-[9px] tracking-wider text-primary border border-primary/20 px-2 py-0.5 rounded uppercase font-semibold">
-                      Professional Training
-                    </span>
-                  </div>
-                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <li className="text-[11px] text-muted bg-cyan-50/70 p-2 rounded-md border border-cyan-900/10">
-                      <strong className="text-ink block font-outfit text-xs">InternPe</strong>
-                      Data Analyst Intern
-                    </li>
-                    <li className="text-[11px] text-muted bg-teal-50/70 p-2 rounded-md border border-cyan-900/10">
-                      <strong className="text-ink block font-outfit text-xs">Techsnapie Solutions</strong>
-                      Full Stack Dev Intern
-                    </li>
-                    <li className="text-[11px] text-muted bg-emerald-50/70 p-2 rounded-md border border-cyan-900/10">
-                      <strong className="text-ink block font-outfit text-xs">Mindful AI</strong>
-                      Power BI Intern
-                    </li>
-                  </ul>
+                  <h4 className="font-outfit text-sm font-bold text-ink mb-2 leading-snug">
+                    Full Stack Development
+                  </h4>
+                  <p className="text-xs text-muted font-light leading-relaxed">
+                    Experienced in building complete web architectures with React.js frontend, FastAPI backend, and robust MySQL databases.
+                  </p>
                 </div>
               </motion.div>
 
+              <motion.div
+                variants={cardVariants}
+                className="glass-card glass-card-hover p-6 flex gap-4 items-start border-l-2 border-l-secondary/60"
+              >
+                <div className="p-3 bg-[#111] rounded-md text-secondary text-xl mt-1 shadow-sm shadow-cyan-500/10">
+                  <HiOutlineBriefcase />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-outfit text-sm font-bold text-ink mb-2 leading-snug">
+                    Professional Experience
+                  </h4>
+                  <p className="text-xs text-muted font-light leading-relaxed">
+                    Interned as a Full Stack Developer and Power BI Analyst, collaborating in Agile teams and building responsive user interfaces.
+                  </p>
+                </div>
+              </motion.div>
             </motion.div>
           </div>
         </div>

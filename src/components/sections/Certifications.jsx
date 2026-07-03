@@ -3,10 +3,6 @@ import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { FaGraduationCap, FaAward, FaExternalLinkAlt } from 'react-icons/fa'
 import { HiOutlineBadgeCheck } from 'react-icons/hi'
 
-/**
- * Custom inline Microsoft SVG Logo Component.
- * Prevents missing export compile crashes.
- */
 function MicrosoftIcon({ className }) {
   return (
     <svg viewBox="0 0 23 23" className={className} style={{ width: '1em', height: '1em' }}>
@@ -18,10 +14,6 @@ function MicrosoftIcon({ className }) {
   )
 }
 
-/**
- * Custom inline Oracle SVG Logo Component.
- * Prevents missing export compile crashes.
- */
 function OracleIcon({ className }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} style={{ width: '1em', height: '1em' }}>
@@ -30,88 +22,79 @@ function OracleIcon({ className }) {
   )
 }
 
-// Master list of credentials
 const certificationsData = [
   {
-    id: 'full-stack',
-    name: 'Full Stack Web Development',
-    org: 'Techsnapie Solutions',
-    year: '2025',
-    category: 'Web Development',
+    id: 'azure-ai',
+    name: 'Microsoft Azure AI Fundamentals',
+    org: 'Microsoft',
+    year: 'Recent',
+    category: 'Artificial Intelligence',
     isFeatured: true,
-    logo: <FaGraduationCap className="text-[#0891B2]" />,
-    verifyUrl: 'https://verify.example.com/techsnapie-fullstack',
+    logo: <MicrosoftIcon />,
+    verifyUrl: '#',
     glowColor: 'glow-primary',
-    accentColor: '#0891B2'
+    accentColor: '#14B8A6'
+  },
+  {
+    id: 'oracle-ai',
+    name: 'Oracle Cloud Infrastructure AI Foundations Associate',
+    org: 'Oracle',
+    year: 'Recent',
+    category: 'Artificial Intelligence',
+    isFeatured: false,
+    logo: <OracleIcon />,
+    verifyUrl: '#',
+    glowColor: 'glow-secondary',
+    accentColor: '#06B6D4'
   },
   {
     id: 'java-nptel',
     name: 'Programming in Java',
-    org: 'NPTEL (IIT Madras)',
-    year: '2025',
+    org: 'NPTEL',
+    year: 'Recent',
     category: 'Programming',
     isFeatured: false,
-    logo: <FaAward className="text-[#14B8A6]" />,
-    verifyUrl: 'https://verify.example.com/nptel-java',
-    glowColor: 'glow-secondary',
+    logo: <FaAward className="text-[#0ea5e9]" />,
+    verifyUrl: '#',
+    glowColor: 'glow-accent',
+    accentColor: '#0ea5e9'
+  },
+  {
+    id: 'full-stack',
+    name: 'Full Stack Web Development',
+    org: 'Techsnapie Solutions',
+    year: 'Recent',
+    category: 'Web Development',
+    isFeatured: false,
+    logo: <FaGraduationCap className="text-[#14B8A6]" />,
+    verifyUrl: '#',
+    glowColor: 'glow-primary',
     accentColor: '#14B8A6'
-  },
-  {
-    id: 'azure-ai',
-    name: 'Azure AI Fundamentals',
-    org: 'Microsoft',
-    year: '2025',
-    category: 'Artificial Intelligence',
-    isFeatured: false,
-    logo: <MicrosoftIcon />,
-    verifyUrl: 'https://verify.example.com/azure-ai',
-    glowColor: 'glow-accent',
-    accentColor: '#10B981'
-  },
-  {
-    id: 'oracle-ai',
-    name: 'OCI AI Foundations',
-    org: 'Oracle',
-    year: '2025',
-    category: 'Artificial Intelligence',
-    isFeatured: false,
-    logo: <OracleIcon />,
-    verifyUrl: 'https://verify.example.com/oracle-ai',
-    glowColor: 'glow-accent',
-    accentColor: '#10B981'
   }
 ]
 
-// Filter categories
 const filterCategories = ['All', 'Web Development', 'Programming', 'Artificial Intelligence']
 
-/**
- * Certifications component creates an interactive credentials portal.
- * Features filter tabs, animated item count indicators, and clean layout animations.
- */
 export default function Certifications() {
   const [activeFilter, setActiveFilter] = useState('All')
   const containerRef = useRef(null)
   const isInView = useInView(containerRef, { once: true, margin: '-100px' })
 
-  // Filtering logic
   const filteredCertifications = certificationsData.filter((cert) => {
     if (activeFilter === 'All') return true
     return cert.category === activeFilter
   })
 
-  // Separate featured spotlight card
   const featuredCert = certificationsData.find(c => c.isFeatured)
 
   return (
     <section
       id="certifications"
       ref={containerRef}
-      className="relative min-h-screen w-full flex items-center justify-center coastal-section section-spacing overflow-hidden border-t border-cyan-900/10"
+      className="relative min-h-screen w-full flex items-center justify-center bg-[#0A0A0A] section-spacing overflow-hidden border-t border-teal-500/10"
     >
       <div className="section-container relative z-10 w-full">
         
-        {/* Title block */}
         <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="text-center md:text-left">
             <span className="font-mono text-xs md:text-sm tracking-[0.25em] text-primary uppercase mb-3 block">
@@ -122,8 +105,7 @@ export default function Certifications() {
             </h2>
           </div>
 
-          {/* Animated counter indicator */}
-          <div className="flex items-center justify-center gap-3 bg-white border border-cyan-900/10 px-4 py-2 rounded-full self-center shadow-sm">
+          <div className="flex items-center justify-center gap-3 bg-[#111] border border-teal-500/20 px-4 py-2 rounded-full self-center shadow-sm">
             <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
             <span className="font-mono text-xs text-slate-400">
               Showing{' '}
@@ -131,7 +113,7 @@ export default function Certifications() {
                 key={filteredCertifications.length}
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-ink"
+                className="text-white"
               >
                 {filteredCertifications.length}
               </motion.strong>{' '}
@@ -140,7 +122,6 @@ export default function Certifications() {
           </div>
         </div>
 
-        {/* Filter categories tabs */}
         <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-12">
           {filterCategories.map((category) => {
             const isActive = activeFilter === category
@@ -149,13 +130,13 @@ export default function Certifications() {
                 key={category}
                 onClick={() => setActiveFilter(category)}
                 className={`px-4 py-2 rounded-full text-xs font-outfit font-medium transition-all duration-300 relative ${
-                  isActive ? 'text-white' : 'text-slate-600 hover:text-primary border border-cyan-900/10 hover:bg-white'
+                  isActive ? 'text-[#0A0A0A]' : 'text-slate-400 hover:text-primary border border-teal-500/20 hover:bg-[#111]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="activeFilterBackground"
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-accent z-[-1] border border-primary"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-accent z-[-1]"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -165,10 +146,8 @@ export default function Certifications() {
           })}
         </div>
 
-        {/* Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           
-          {/* Left Column: Spotlight Featured Certification */}
           {featuredCert && activeFilter === 'All' && (
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -182,11 +161,9 @@ export default function Certifications() {
                     <span className="font-mono text-[9px] tracking-wider text-primary border border-primary/20 px-2 py-0.5 rounded font-semibold uppercase">
                       Featured Spotlight
                     </span>
-                    <span className="font-mono text-[10px] text-slate-500">{featuredCert.year}</span>
                   </div>
 
-                  {/* Logo container */}
-                  <div className="h-16 w-16 rounded-lg border border-cyan-900/10 bg-cyan-50 flex items-center justify-center text-3xl mb-6 glow-primary">
+                  <div className="h-16 w-16 rounded-lg border border-teal-500/20 bg-[#111] flex items-center justify-center text-3xl mb-6 shadow-lg shadow-teal-500/10">
                     {featuredCert.logo}
                   </div>
 
@@ -198,34 +175,31 @@ export default function Certifications() {
                   </span>
                 </div>
 
-                {/* Bottom row actions */}
                 <div className="mt-8 flex items-center justify-between gap-4">
                   <span className="text-xs font-mono text-primary font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                    <HiOutlineBadgeCheck className="text-base" /> Web Tech Verified
+                    <HiOutlineBadgeCheck className="text-base" /> Verified
                   </span>
                   
                   <a
                     href={featuredCert.verifyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3 bg-white hover:bg-cyan-50 border border-cyan-900/10 rounded-full text-slate-500 hover:text-primary text-xs transition-all duration-200"
+                    className="p-3 bg-[#111] hover:bg-teal-500/10 border border-teal-500/20 rounded-full text-slate-400 hover:text-primary text-xs transition-all duration-200"
                     aria-label="Verify Certificate"
                   >
                     <FaExternalLinkAlt />
                   </a>
                 </div>
 
-                {/* Ambient bottom line glow */}
                 <div className="h-[2px] w-0 bg-primary absolute bottom-0 left-0 rounded-b-full transition-all duration-500 ease-out group-hover:w-full" />
               </div>
             </motion.div>
           )}
 
-          {/* Right Column / Standard Cards List */}
           <div className={`${activeFilter === 'All' ? 'lg:col-span-7' : 'lg:col-span-12'} grid grid-cols-1 sm:grid-cols-2 gap-6`}>
             <AnimatePresence mode="popLayout">
               {filteredCertifications
-                .filter(c => activeFilter !== 'All' || !c.isFeatured) // Do not repeat featured item in main grid
+                .filter(c => activeFilter !== 'All' || !c.isFeatured)
                 .map((cert) => (
                   <motion.div
                     layout
@@ -238,49 +212,42 @@ export default function Certifications() {
                   >
                     <div className={`glass-card p-6 relative h-full flex flex-col justify-between ${cert.glowColor} group transition-all duration-300`}>
                       <div>
-                        {/* Header metadata */}
                         <div className="flex items-center justify-between mb-4">
-                          <span className="font-mono text-[9px] tracking-wider text-slate-500 uppercase">
+                          <span className="font-mono text-[9px] tracking-wider text-slate-400 uppercase">
                             {cert.category}
-                          </span>
-                          <span className="font-mono text-[9px] text-slate-500">
-                            {cert.year}
                           </span>
                         </div>
 
-                        {/* Title and Logo */}
                         <div className="flex items-center gap-3.5 mb-4">
-                          <div className="p-2.5 bg-cyan-50 rounded-md border border-cyan-900/10 text-lg">
+                          <div className="p-2.5 bg-[#111] rounded-md border border-teal-500/20 text-lg shadow-sm">
                             {cert.logo}
                           </div>
                           <div>
                             <h3 className="font-outfit text-sm font-bold text-ink leading-tight">
                               {cert.name}
                             </h3>
-                            <span className="text-[11px] text-slate-500 mt-1 block">
+                            <span className="text-[11px] text-slate-400 mt-1 block">
                               {cert.org}
                             </span>
                           </div>
                         </div>
                       </div>
 
-                      {/* Verification Link */}
                       <div className="mt-6 flex items-center justify-between">
-                        <span className="text-[10px] text-slate-600 font-mono flex items-center gap-1">
-                          <HiOutlineBadgeCheck /> Verified Exam
+                        <span className="text-[10px] text-slate-400 font-mono flex items-center gap-1">
+                          <HiOutlineBadgeCheck className="text-primary" /> Verified Exam
                         </span>
                         
                         <a
                           href={cert.verifyUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center gap-1.5 text-[10px] font-mono text-slate-500 hover:text-primary transition-colors duration-200 uppercase"
+                          className="flex items-center gap-1.5 text-[10px] font-mono text-slate-400 hover:text-primary transition-colors duration-200 uppercase"
                         >
                           Verify <FaExternalLinkAlt className="text-[8px]" />
                         </a>
                       </div>
 
-                      {/* Ambient bottom line glow */}
                       <div 
                         className="h-[2px] w-0 absolute bottom-0 left-0 rounded-b-full transition-all duration-500 ease-out group-hover:w-full"
                         style={{ backgroundColor: cert.accentColor }}
