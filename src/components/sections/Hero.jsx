@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from 'react-icons/fa'
 import { useLenis } from 'lenis/react'
 import useTypewriter from '../../hooks/useTypewriter'
+import profileImg from '../../assets/profile.jpg'
 
 /**
  * Hero component represents the landing fold.
@@ -118,6 +119,13 @@ export default function Hero() {
               View Projects
             </a>
             <a
+              href="/resume.pdf"
+              download="Dharshika_G_Resume.pdf"
+              className="w-full sm:w-auto px-8 py-3.5 bg-transparent text-ink border border-teal-500/30 hover:border-primary/80 hover:text-primary font-outfit font-medium rounded-md text-sm transition-all duration-300 flex items-center justify-center gap-2 shadow-sm"
+            >
+              <FaDownload /> Resume
+            </a>
+            <a
               href="#contact"
               onClick={(e) => handleScrollTo(e, '#contact')}
               className="w-full sm:w-auto px-8 py-3.5 bg-transparent text-ink border border-teal-500/30 hover:border-primary/80 hover:text-primary font-outfit font-medium rounded-md text-sm transition-all duration-300 text-center shadow-sm"
@@ -146,31 +154,40 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Tech visual schematic */}
+        {/* Profile Image Display */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.9, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 1, ease: 'easeOut', delay: 0.6 }}
-          className="relative h-[300px] w-[300px] md:h-[450px] md:w-[450px] flex items-center justify-center"
+          className="relative order-first md:order-last h-[260px] w-[260px] md:h-[400px] md:w-[400px] flex items-center justify-center mb-8 md:mb-0"
         >
-          <div className="absolute inset-0 glass-card flex flex-col items-center justify-center text-center p-8 glow-secondary floating overflow-hidden">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,184,166,0.1),transparent_70%)]" />
-            <div className="relative h-48 w-48 rounded-full border border-primary/20 flex items-center justify-center bg-[#111]">
-              <div className="absolute inset-4 rounded-full border border-dashed border-primary/30 animate-[spin_10s_linear_infinite]" />
-              <div className="absolute inset-10 rounded-full border border-accent/25 animate-[spin_15s_linear_infinite_reverse]" />
-              <div className="h-10 w-10 flex items-center justify-center rounded-full bg-[#0A0A0A] shadow-lg shadow-cyan-500/20 z-10 text-primary">
-                {'< >'}
-              </div>
-              <div className="absolute right-12 top-20 h-3 w-3 rounded-full bg-accent animate-pulse" />
-              <div className="absolute left-10 top-24 h-[1px] w-24 bg-primary/80" />
+          {/* Animated glow background */}
+          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary to-accent opacity-20 blur-2xl animate-pulse" />
+          
+          <div className="relative h-full w-full rounded-full border-2 border-teal-500/20 p-2 glass-card floating">
+            <div className="h-full w-full rounded-full overflow-hidden border border-teal-500/30 relative">
+              {/* Image itself */}
+              <img 
+                src={profileImg} 
+                alt="Dharshika G - Profile" 
+                className="h-full w-full object-cover object-center"
+              />
+              {/* Subtle inner overlay for blending */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/40 to-transparent pointer-events-none" />
             </div>
-            <p className="relative mt-6 text-xs font-mono tracking-widest text-primary uppercase">
-              System Architecture
-            </p>
-            <p className="relative text-[10px] text-slate-400 mt-2">
-              react / fastapi / database / ai
-            </p>
           </div>
+          
+          {/* Decorative floating dots */}
+          <motion.div 
+            animate={{ y: [0, -10, 0] }} 
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-10 right-10 h-3 w-3 rounded-full bg-primary shadow-[0_0_10px_rgba(20,184,166,0.8)]" 
+          />
+          <motion.div 
+            animate={{ y: [0, 15, 0] }} 
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+            className="absolute bottom-12 left-8 h-4 w-4 rounded-full bg-accent shadow-[0_0_15px_rgba(6,182,212,0.8)]" 
+          />
         </motion.div>
       </div>
 

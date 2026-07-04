@@ -11,6 +11,7 @@ import Experience from './components/sections/Experience'
 import Projects from './components/sections/Projects'
 import Certifications from './components/sections/Certifications'
 import Education from './components/sections/Education'
+import Contact from './components/sections/Contact'
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -51,24 +52,7 @@ export default function App() {
               <Certifications />
               
               <Education />
-
-              <section id="contact" className="min-h-screen flex items-center justify-center section-spacing border-t border-teal-500/10 bg-[#0A0A0A]">
-                <div className="glass-card p-10 md:p-12 max-w-xl text-center glow-accent border border-teal-500/20 shadow-lg shadow-teal-500/5">
-                  <span className="font-mono text-xs tracking-[0.25em] text-primary uppercase mb-3 block">
-                    07 / Contact
-                  </span>
-                  <h2 className="text-3xl md:text-4xl font-bold text-ink mb-4 font-outfit">Let us build something useful.</h2>
-                  <p className="text-muted font-light text-sm leading-relaxed mb-8">
-                    Open to full-stack web development and AI-driven project collaborations.
-                  </p>
-                  <a
-                    href="mailto:dharshikag2006@gmail.com"
-                    className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-bold text-white shadow-lg shadow-teal-500/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl"
-                  >
-                    Email Me
-                  </a>
-                </div>
-              </section>
+              <Contact />
             </main>
 
             {/* Global Footer (Rendered at layout base) */}
